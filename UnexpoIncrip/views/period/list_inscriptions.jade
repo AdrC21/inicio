@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+    .container.py-2
+        .row     
+            .col-12.py-2
+                h2= title        
+            .col-12.py-2
+                table.table
+                    thead
+                        tr
+                            th(scope='col') #                            
+                            th(scope='col') Periodo                            
+                            th(scope='col') Estudiante                            
+                            th(scope='col') Estado                            
+                            th(scope='col') Fecha Creación
+                            th(scope='col')
+                    tbody
+                        -for(let i= 0; i < list.length; i++)
+                            tr
+                                th(scope='row')=list[i].id                                
+                                td=list[i].period                                
+                                td=list[i].student 
+                                td=list[i].estatus                                
+                                td=list[i].fecha.toLocaleString()
+                                td 
+                                    a.bi.bi-list-task.mx-2(href="/period/inscription/register/" + list[i].id) Registrar Inscripción
+                        
+            .col-12.py-2
+                a.btn.btn-primary(href="/period/inscription/new/" + period_id) Matricular Estudiante
+                | 
+                a.btn.btn-secondary(href="/period/") Regresar

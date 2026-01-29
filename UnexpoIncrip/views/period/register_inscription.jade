@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+    
+    form(action="/period/inscription/register", method= "POST")
+        input(name="inscription_id" type="hidden" value=inscription_id)
+        .container.py-2
+            .row 
+                .col-12.py-2
+                    h2= title
+                .col-md-12.col-12 
+                    br           
+                -if(message)         
+                    .col-md-12.col-12
+                        .alert.alert-danger 
+                            | #{message}
+                    .col-md-12.col-12 
+                        br                                        
+                each subject in subjects
+                    .col-md-6.col-12 
+                        label.form-label(for="subject_" + subject.id)=subject.subject + " (" + subject.teacher + ", " + subject.period + ")"
+                        select.form-control(name="subject_" + subject.id) 
+                            each section in subject.sections
+                                option(value=section.id)=section.section
+        
+                .col-md-12.col-12 
+                    br
+                
+                .col-md-12.col-12.py-2 
+                    button.btn.btn-primary(type="submit") Registrar Inscripción
+                    |  
+                    a.btn.btn-secondary(href="/period/inscriptions/" + period_id) Cancelar
